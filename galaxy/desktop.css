@@ -1,0 +1,58 @@
+/* Local Coder adaptations of the supplied glass interface. */
+.icon { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; flex:none }
+.cosmo-mark { width:76px; height:76px; border-radius:19px; box-shadow:var(--shadow-md) }
+.ai-orb { background:url('cosmo-icon.png') center / cover; border-radius:25% }
+.ai-orb::before,.ai-orb::after { display:none }
+.sidebar-top { padding:4px 3px }
+.search-wrap { position:relative }
+.search-wrap > .icon { position:absolute; left:11px; top:8px; width:16px; height:16px; color:var(--text-tertiary); pointer-events:none }
+.chat-list { color:var(--text-secondary); font-size:12px }
+.chat-list .chat-item { width:100%; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block; flex:none }
+.pill-btn select { border:0; outline:0; background:transparent; max-width:min(220px,38vw); cursor:pointer; color:var(--text-primary) }
+.pill-btn option { background:var(--bg-canvas-elev); color:var(--text-primary) }
+.theme-seg .icon, .icon-btn .icon { width:17px; height:17px }
+.theme-seg button { z-index:1 }
+#expand { display:none }
+body.sidebar-hidden .sidebar { display:none }
+body.sidebar-hidden #expand { display:inline-flex }
+.chat-inner { font-size:var(--size,16px) }
+.chat-scroll { scroll-behavior:auto; overflow-anchor:none }
+#jump-latest { position:absolute; bottom:150px; left:50%; transform:translateX(-50%); z-index:24; background:var(--glass-strong); box-shadow:var(--shadow-md) }
+.chat-inner .user-bubble { margin-left:auto; width:fit-content }
+.assistant { padding:0 6px 8px; line-height:1.65; overflow-wrap:anywhere }
+.assistant p { margin:0 0 .7em }
+.assistant pre { overflow:auto; white-space:pre; padding:12px; background:var(--code-bg); color:var(--code-text); border-radius:10px }
+.assistant table { display:block; overflow:auto; border-collapse:collapse }
+.assistant td,.assistant th { border:1px solid var(--border-strong); padding:5px 9px }
+.assistant details { color:var(--text-secondary); margin-bottom:10px }
+.code-head,.actions { display:flex; align-items:center; justify-content:space-between; gap:7px; font-size:12px; color:var(--text-secondary) }
+.code-head { padding:4px 8px }
+.actions { justify-content:flex-start; margin-top:8px }
+.actions button,.copy-code { padding:4px 7px; border-radius:7px }
+.actions button:hover,.copy-code:hover { background:var(--glass-hover) }
+.code-block { border:1px solid var(--border-outer); border-radius:12px; overflow:hidden; margin:10px 0 }
+.chip { display:inline-block; background:var(--glass-hover); border:1px solid var(--border-outer); padding:3px 8px; border-radius:9px; font-size:12px; margin:3px }
+#files-list:not(:empty) { display:flex; flex-wrap:wrap }
+.composer-textarea { height:30px }
+dialog { margin:auto; width:min(440px,92vw); max-height:85vh; color:var(--text-primary); background:var(--bg-canvas-elev); border:1px solid var(--border-strong); border-radius:22px; box-shadow:var(--shadow-lg); overflow:auto }
+dialog::backdrop { background:var(--modal-backdrop); backdrop-filter:blur(5px) }
+dialog .modal-body { gap:12px }
+dialog label { display:block }
+dialog p { color:var(--text-secondary); font-size:13px; overflow-wrap:anywhere }
+dialog select { border:1px solid var(--border-strong); border-radius:9px; background:var(--glass); padding:5px 9px }
+#notice { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:100; padding:9px 15px; border-radius:12px; background:var(--glass-strong); box-shadow:var(--shadow-md); border:1px solid var(--border-strong); max-width:85vw }
+[hidden] { display:none!important }
+@media(max-width:900px) {
+  body.mobile-open .sidebar { transform:translateX(0); }
+  body.mobile-open .backdrop { opacity:1; pointer-events:auto }
+  #expand { display:inline-flex }
+  body.sidebar-hidden .sidebar { display:flex }
+  .suggestion-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:520px) {
+  .topbar { gap:4px }
+  .topbar-left,.topbar-right { gap:3px }
+  .pill-btn { padding:0 7px }
+  .pill-btn .ai-orb { display:none }
+  .suggestion-grid { grid-template-columns:1fr }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COSMO</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+  <div class="ambient-mesh" aria-hidden="true"><div class="mesh-blob b1"></div><div class="mesh-blob b2"></div><div class="mesh-blob b3"></div><div class="mesh-blob b4"></div></div>
+  <div class="viewport-edge-glow" aria-hidden="true"></div>
+  <div id="backdrop" class="backdrop"></div>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Chat sidebar">
+      <div class="sidebar-top">
+        <div class="traffic-dots" aria-hidden="true"><span class="t-dot red"></span><span class="t-dot yel"></span><span class="t-dot grn"></span></div>
+        <div class="sidebar-top-actions">
+          <button id="new" class="icon-btn" title="New chat" aria-label="New chat">✎</button>
+          <button id="collapse" class="icon-btn" title="Hide sidebar" aria-label="Hide sidebar">▤</button>
+        </div>
+      </div>
+      <section class="sci-widget">
+        <div class="sci-head"><span class="sci-title"><span class="ai-orb sm"></span> Daily Science Note</span></div>
+        <div class="sci-body"><p id="fact" class="sci-text"></p><div class="sci-foot"><span class="sci-count">Local note</span><button id="next-fact" class="sci-mini-btn" title="Next note" aria-label="Next note">→</button></div></div>
+      </section>
+      <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" class="search-input" placeholder="Search chats" aria-label="Search chats"></div>
+      <div id="history" class="chat-list" aria-label="Conversations"></div>
+      <button id="sidebar-settings" class="backend-pill"><span class="status-dot"></span><span class="bp-text"><span class="bp-label">Local inference</span><span id="status" class="bp-sub">Loading model…</span></span><span aria-hidden="true">⚙</span></button>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="expand" class="icon-btn" title="Show sidebar" aria-label="Show sidebar">▤</button>
+          <div class="model-picker-wrap"><label class="pill-btn"><span class="ai-orb sm" aria-hidden="true"></span><select id="model" aria-label="Local model"></select><span aria-hidden="true">⌄</span></label></div>
+        </div>
+        <div class="topbar-right">
+          <div class="theme-seg" role="group" aria-label="Appearance"><div class="theme-seg-thumb"></div><button id="light" aria-label="Light theme" title="Light theme">☼</button><button id="dark" aria-label="Dark theme" title="Dark theme">☾</button></div>
+          <button id="settings" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+        </div>
+      </header>
+      <main id="chat" class="chat-scroll" aria-label="Chat messages" aria-live="polite"><div id="chat-inner" class="chat-inner"></div></main>
+      <button id="jump-latest" class="pill-btn" hidden>↓ Jump to latest</button>
+      <footer class="composer-region">
+        <div class="composer-wrap">
+          <form id="composer" class="composer-halo"><div class="composer-inner">
+            <div id="files-list" class="att-strip"></div>
+            <textarea id="prompt" class="composer-textarea" rows="1" placeholder="Ask Intelligence…" aria-label="Message"></textarea>
+            <div class="composer-bar"><div class="composer-tools">
+              <button type="button" id="attach" class="icon-btn" title="Attach files" aria-label="Attach files">＋</button>
+              <button type="button" id="voice" class="icon-btn" title="Offline voice input" aria-label="Offline voice input">🎙</button>
+              <button type="button" id="new-bottom" class="pill-btn" title="New chat">New chat</button>
+            </div><button type="submit" id="send" class="send-btn" title="Send" aria-label="Send">↑</button></div>
+          </div></form>
+          <div class="composer-footnote">Local session · Enter to send · Shift + Enter for a new line</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <dialog id="settings-dialog">
+    <div class="modal-head"><h2>Settings</h2><button id="close-settings" class="icon-btn" aria-label="Close settings">×</button></div>
+    <div class="modal-body">
+      <p>Choose your local model using the selector in the top bar.</p>
+      <button id="refresh" class="pill-btn">Refresh models</button>
+      <p>Place GGUF files in C:\local_coder\models\ and refresh.</p>
+      <label><input type="checkbox" id="history-save"> Save chats on this device</label>
+      <label><input type="checkbox" id="thinking"> Reasoning mode</label>
+      <label>Text size<select id="font"><option>14</option><option>16</option><option>18</option><option>20</option></select></label>
+      <button id="save" class="pill-btn">Save settings</button>
+    </div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <script src="desktop.js"></script>
+</body>
+</html>

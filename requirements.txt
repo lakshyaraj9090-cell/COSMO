@@ -1,0 +1,5 @@
+pywebview==6.2.1
+markdown-it-py==4.4.0
+pygments==2.21.1
+pymupdf>=1.24,<3
+pillow>=10,<14

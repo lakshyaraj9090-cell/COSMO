@@ -1,0 +1,12 @@
+COSMO - Quick Setup
+
+1. Install 64-bit Python 3.12 from https://www.python.org/downloads/ (include the Python launcher).
+2. Install Microsoft Edge WebView2 Runtime if needed: https://developer.microsoft.com/microsoft-edge/webview2/
+3. Extract the COSMO folder to a location you can write to.
+4. Double-click setup.cmd. Choose yes to download the default Qwen model (about 3 GB), or place your own GGUF in models/.
+5. Choose optional voice, image analysis, and desktop shortcut when prompted.
+6. Double-click COSMO.vbs or the COSMO desktop shortcut.
+7. Wait for Offline - Ready, then start chatting.
+8. download compatible models for your device and add in models folder to make it available for use.
+
+Internet is needed for setup. After setup, chat runs offline. To add a model, copy its GGUF into models/ and use Settings > Refresh models.
